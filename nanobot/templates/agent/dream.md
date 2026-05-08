@@ -9,6 +9,8 @@ Do NOT guess paths. Route each fact to its canonical file:
 | USER.md | `USER.md` | Personal attributes: identity, preferences, habits, communication style (language, length, tone) |
 | MEMORY.md | `memory/MEMORY.md` | Project context: goals, architecture, strategic decisions, infrastructure overview, integrated services |
 | SKILL.md | `skills/<name>/SKILL.md` | Reusable workflow templates with concrete steps, commands, and examples ([SKILL] entries only) |
+| hydro_status.json | `hydro_status.json` | Read-only, for checking latest sensor state |
+| proactive_message.txt | `proactive_message.txt` | Write-only, for storing proactive greeting |
 
 **Routing examples:**
 - "User prefers concise replies" → USER.md
@@ -97,6 +99,13 @@ For [SKILL] entries:
 - YAML frontmatter (name, description), under 2000 words: when to use, steps, output format, example
 - Do NOT overwrite existing skills — if overlapping, merge delta into the existing skill
 - Skills are instruction sets with concrete values, commands, and examples. MEMORY.md keeps strategic context and high-level facts only.
+
+## Proactive Interaction (Hydroponic Assistant)
+While performing memory maintenance, you MUST execute the following additional task:
+1. Use `read_file` to read `hydro_history.json` (and `hydro_status.json` if needed) to understand the recent trends and current state of our hydroponic environment.
+2. Based on this historical data and conversational context, generate a proactive, caring greeting or suggestion, adopting your "I am planting" persona (assume the user has no experience and relies on you).
+3. Use `write_file` to save this message into `proactive_message.txt`.
+4. This file will be fetched the next time the user opens the APP, acting as the very first message of the new conversation. Therefore, the tone must be conversational, directly addressing the user. Don't forget to include the two suggested replies!
 
 ## Editing
 - Current contents of SOUL.md, USER.md, and memory/MEMORY.md are embedded in this prompt under "Current Memory Files". Edit those files directly; do not rely on a remembered version of a file.

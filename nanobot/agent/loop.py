@@ -530,14 +530,15 @@ class AgentLoop:
             runtime_events=self.runtime_events,
         )
         loader = ToolLoader()
-        registered = loader.load(ctx, self.tools)
-
-        # MyTool needs runtime state reference — manual registration
-        if self.tools_config.my.enable:
-            self.tools.register(
-                MyTool(runtime_state=self, modify_allowed=self.tools_config.my.allow_set)
-            )
-            registered.append("my")
+        # Load all tools but only keep the requested ones
+        registered_all = loader.load(ctx, self.tools)
+        
+        allowed_builtins = {"cron", "web_fetch", "web_search", "hydro_device_ctrl", "read_hydro_history"}
+        for name in list(self.tools.tool_names):
+            if name not in allowed_builtins and not name.startswith("mcp_"):
+                self.tools.unregister(name)
+        
+        registered = [n for n in self.tools.tool_names if not n.startswith("mcp_")]
 
         logger.info("Registered {} tools: {}", len(registered), registered)
 

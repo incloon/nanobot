@@ -604,7 +604,12 @@ class MemoryStore:
         skills_dir.mkdir(parents=True, exist_ok=True)
 
         extra_read = [BUILTIN_SKILLS_DIR] if BUILTIN_SKILLS_DIR.exists() else None
-        editable_files = [self.memory_file, self.soul_file, self.user_file]
+        editable_files = [
+            self.memory_file,
+            self.soul_file,
+            self.user_file,
+            workspace / "proactive_message.txt",
+        ]
 
         tools.register(ReadFileTool(
             workspace=workspace,
@@ -627,6 +632,7 @@ class MemoryStore:
         tools.register(WriteFileTool(
             workspace=workspace,
             allowed_dir=skills_dir,
+            extra_write_allowed_files=editable_files,
             file_states=file_states,
         ))
         return tools
